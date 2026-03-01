@@ -1,0 +1,145 @@
+/* ── Layout Shell ── */
+.shell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--bg);
+}
+
+/* ── Header ── */
+.header {
+    height: var(--header-height);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin: var(--gap);
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+}
+
+.headerLogo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.headerLogoIcon {
+    width: 30px;
+    height: 30px;
+    background: var(--accent);
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.headerTitle {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+}
+
+.headerNav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.headerNavLink {
+    padding: 5px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none !important;
+    transition: background 0.15s, color 0.15s;
+}
+
+.headerNavLink:hover {
+    background: var(--surface-2);
+    color: var(--text-primary);
+}
+
+.headerNavLinkActive {
+    background: var(--accent-light);
+    color: var(--accent);
+}
+
+/* ── Body Row (below header) ── */
+.bodyRow {
+    display: flex;
+    flex: 1;
+    gap: var(--gap);
+    margin: var(--gap);
+    min-height: 0;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sidebarSection {
+    padding: 16px 12px 8px;
+}
+
+.sidebarSectionTitle {
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    padding: 0 8px;
+    margin-bottom: 4px;
+}
+
+.sidebarLink {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 8px;
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none !important;
+    transition: background 0.15s, color 0.15s;
+    cursor: pointer;
+}
+
+.sidebarLink:hover {
+    background: var(--surface-2);
+    color: var(--text-primary);
+}
+
+.sidebarLinkActive {
+    background: var(--accent-light);
+    color: var(--accent);
+}
+
+/* ── Main Panel ── */
+.mainPanel {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: auto;
+    min-width: 0;
+}

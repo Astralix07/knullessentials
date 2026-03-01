@@ -1,0 +1,57 @@
+/* ── Login Overlay ── */
+.loginContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    padding: 40px;
+}
+
+.loginCard {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 32px 40px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+
+.loginIcon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.loginTitle {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.loginDesc {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.loginInput {
+    text-align: center;
+    letter-spacing: 2px;
+    font-size: 16px;
+    padding: 12px;
+}
+
+.loginBtn {
+    width: 100%;
+    justify-content: center;
+    padding: 10px;
+    font-size: 14.5px;
+}
