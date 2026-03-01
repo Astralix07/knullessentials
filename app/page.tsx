@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { useSearchParams } from 'next/navigation';
 import styles from '@/styles/home.module.css';
 import type { App, Gmail } from '@/db/schema';
@@ -13,7 +13,7 @@ function Toast({ message, type, onClose }: { message: string; type: 'success' | 
     return <div className={`toast toast-${type}`}>{message}</div>;
 }
 
-export default function HomePage() {
+function HomePageContent() {
     const searchParams = useSearchParams();
     const section = searchParams.get('section') ?? 'apps';
 
@@ -150,5 +150,13 @@ export default function HomePage() {
                 </div>
             )}
         </div>
+    );
+}
+
+export default function HomePage() {
+    return (
+        <React.Suspense fallback={<div className={styles.loading}>Loading...</div>}>
+            <HomePageContent />
+        </React.Suspense>
     );
 }

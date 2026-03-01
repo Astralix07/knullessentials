@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { useSearchParams } from 'next/navigation';
 import styles from '@/styles/admin.module.css';
 import type { App, Gmail } from '@/db/schema';
@@ -453,7 +453,7 @@ function GmailSection({ showToast }: { showToast: (msg: string, type?: 'success'
 /* ─────────────────── Admin Page ─────────────────── */
 import loginStyles from '@/styles/login.module.css';
 
-export default function AdminPage() {
+function AdminPageContent() {
     const searchParams = useSearchParams();
     const section = searchParams.get('section') ?? 'apps';
 
@@ -542,5 +542,13 @@ export default function AdminPage() {
             {section === 'apps' && <AppsSection showToast={showToast} />}
             {section === 'gmails' && <GmailSection showToast={showToast} />}
         </div>
+    );
+}
+
+export default function AdminPage() {
+    return (
+        <React.Suspense fallback={<div className={styles.loading}>Loading...</div>}>
+            <AdminPageContent />
+        </React.Suspense>
     );
 }

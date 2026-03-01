@@ -4,9 +4,12 @@
  */
 const { createClient } = require('@libsql/client');
 
+const urlStr = process.env.TURSO_DATABASE_URL?.trim();
+const tokenStr = process.env.TURSO_AUTH_TOKEN?.trim();
+
 const client = createClient({
-  url: process.env.TURSO_DATABASE_URL,
-  authToken: process.env.TURSO_AUTH_TOKEN,
+  url: (urlStr && urlStr !== 'undefined') ? urlStr : 'file:./local.db',
+  authToken: (tokenStr && tokenStr !== 'undefined') ? tokenStr : '',
 });
 
 async function init() {
